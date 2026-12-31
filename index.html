@@ -137,6 +137,16 @@ html[data-active-lang="en"] [data-lang-es]{display:none !important}
 .hero-line-left{display:inline-block;animation:heroIn 1s var(--ease) .1s both}
 .hero-line-mid{display:inline-block;animation:heroIn 1s var(--ease) .25s both}
 .hero-line-right{display:inline-block;animation:heroIn 1s var(--ease) .4s both}
+/* live hero: the broadcast replaces the photo slideshow while the channel is on air */
+.hero.is-live{display:flex;align-items:center;min-height:0;padding:clamp(24px,4vw,40px) 0 clamp(28px,4vw,48px)}
+.hero.is-live .hero-slides,.hero.is-live .hero-inner,.hero.is-live::before{display:none}
+.hero-live{position:relative;z-index:2;width:100%}
+.hero-live-inner{display:grid;justify-items:center;text-align:center;gap:18px;width:100%}
+.hero-live h1{font-size:clamp(24px,3.4vw,36px);line-height:1.2}
+.hero-live-slot{width:100%;display:grid;place-items:center}
+.hero-live-frame{width:min(100%,calc((100svh - 280px) * 16 / 9));aspect-ratio:16/9;background:#000;border-radius:16px;overflow:hidden;box-shadow:0 24px 60px -24px rgba(0,0,0,.8);animation:heroIn .8s var(--ease) .12s both}
+.hero-live-frame iframe{display:block;width:100%;height:100%;border:0;background:#000}
+.hero-live .btn-row{justify-content:center}
 .live-tag{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--white);background:var(--live);padding:6px 14px;border-radius:999px}
 .live-dot{width:7px;height:7px;border-radius:999px;background:var(--white);animation:livepulse 1.4s ease-in-out infinite;flex:none}
 @keyframes livepulse{0%,100%{opacity:1}50%{opacity:.3}}
@@ -290,6 +300,13 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
   .hero h1{max-width:760px;font-size:clamp(44px,5.4vw,78px)}
   .hero .hero-sub{margin-left:0}
   .hero .btn-row{justify-content:flex-start}
+  .hero.is-live{height:calc(100svh - 114px);min-height:560px;padding:16px 0 18px}
+  .hero-live,.hero-live-inner{height:100%}
+  .hero-live-inner{justify-items:center;text-align:center;grid-template-rows:auto auto minmax(0,1fr) auto;gap:12px}
+  .hero.is-live h1{max-width:none;font-size:clamp(24px,3.4vw,36px)}
+  .hero-live-slot{container-type:size;min-height:0;height:100%}
+  .hero-live-frame{width:min(100cqw,calc(100cqh * 16 / 9));max-width:100%}
+  .hero.is-live .btn-row{justify-content:center}
 }
 
 @media (max-width:900px){
@@ -307,6 +324,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
   /* buttons only as wide as the longest label (about the width of the headline), not the whole screen */
   .hero .btn-row{display:grid;grid-template-columns:auto;width:max-content;max-width:100%;justify-self:start;gap:12px}
   .hero .btn{width:100%;min-height:50px;padding:0 26px;font-size:15px}
+  .hero.is-live{padding:20px 0 28px}
+  .hero.is-live h1{font-size:clamp(22px,6.4vw,30px);line-height:1.2}
+  .hero-live-frame{width:100%;border-radius:12px}
+  .hero-live .btn-row{display:grid;grid-template-columns:auto;width:max-content;max-width:100%;justify-self:center;gap:12px}
+  .hero-live .btn{width:100%;min-height:50px;padding:0 26px;font-size:15px}
   .container{padding-left:28px;padding-right:28px}
   .nav-links,.lang-menu,.nav-give,.nav-bottom{display:none}
   .menu-btn{display:flex}
@@ -351,7 +373,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
 @media (prefers-reduced-motion:reduce){
   .reveal{opacity:1;transform:none;transition:none}
   .hero-slide{transition:none}
-  .live-dot,.hero .live-tag,.hero .btn-row,.hero-line-left,.hero-line-mid,.hero-line-right,.nav.is-open,.nav.is-open .nav-links li,.nav.is-open .nav-bottom{animation:none;opacity:1}
+  .live-dot,.hero .live-tag,.hero .btn-row,.hero-line-left,.hero-line-mid,.hero-line-right,.hero-live-frame,.nav.is-open,.nav.is-open .nav-links li,.nav.is-open .nav-bottom{animation:none;opacity:1}
   html{scroll-behavior:auto}
 }
 </style>
@@ -397,21 +419,34 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
     <picture class="hero-slide is-active" style="--pos:60% 30%;--pos-m:58% center"><source media="(max-width:900px)" srcset="/hero-1-m.webp"><img src="/hero-1.webp" alt="" width="1920" height="1280" fetchpriority="high" decoding="async"></picture>
   </div>
   <div class="container hero-inner">
-    <span class="live-tag" id="hero-live-tag" hidden>
-      <span class="live-dot"></span>
-      <span data-lang-es>En vivo ahora</span><span data-lang-en>Live now</span>
-    </span>
     <h1><span data-lang-es><span class="hero-line-left">Un lugar de <span class="hl-bold">Amor</span>,</span> <span class="hero-line-mid"><span class="hl-accent">Familia</span> y</span> <span class="hl-block hero-line-right">Transformación</span>.</span><span data-lang-en><span class="hero-line-left">A place of <span class="hl-bold">Love</span>,</span> <span class="hero-line-mid"><span class="hl-accent">Family</span>, and</span> <span class="hl-block hero-line-right">Transformation</span>.</span></h1>
     <div class="btn-row">
-      <a href="https://www.youtube.com/@casadelreinomaincampus" id="hero-live-btn" class="btn btn-live" target="_blank" rel="noopener" hidden>
-        <span data-lang-es>Ver la transmisión ahora</span><span data-lang-en>Watch the Stream Now</span>
-      </a>
       <a href="/visit" class="btn btn-primary">
         <span data-lang-es>Planifica tu visita</span><span data-lang-en>Plan your visit</span>
       </a>
       <a href="/ministries" class="btn btn-outline-light">
         <span data-lang-es>Conoce nuestros ministerios</span><span data-lang-en>Explore our ministries</span>
       </a>
+    </div>
+  </div>
+  <div class="hero-live" id="hero-live" hidden>
+    <div class="container hero-live-inner">
+      <span class="live-tag" id="hero-live-tag">
+        <span class="live-dot"></span>
+        <span data-lang-es>En vivo ahora</span><span data-lang-en>Live now</span>
+      </span>
+      <h1><span data-lang-es>Transmisión en vivo</span><span data-lang-en>Live stream</span></h1>
+      <div class="hero-live-slot">
+        <div class="hero-live-frame" id="hero-live-frame"></div>
+      </div>
+      <div class="btn-row">
+        <a href="https://www.youtube.com/@casadelreinomaincampus" id="hero-live-btn" class="btn btn-live" target="_blank" rel="noopener">
+          <span data-lang-es>Ver en YouTube</span><span data-lang-en>Watch on YouTube</span>
+        </a>
+        <a href="/visit" class="btn btn-outline-light">
+          <span data-lang-es>Planifica tu visita</span><span data-lang-en>Plan your visit</span>
+        </a>
+      </div>
     </div>
   </div>
 </section>
@@ -741,6 +776,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
     menuBtn.setAttribute('aria-label',menuLabel(nav.classList.contains('is-open')));
     try{localStorage.setItem(KEY,l);}catch(e){}
     if(window.__reformatSermonDates){window.__reformatSermonDates(l);}
+    if(window.__retitleLivePlayer){window.__retitleLivePlayer(l);}
   }
   var saved='es'; try{saved=localStorage.getItem(KEY)||'es';}catch(e){}
   setLang(saved);
@@ -922,8 +958,10 @@ document.getElementById('year').textContent = new Date().getFullYear();
    stays on a single still image for people who prefer reduced motion. */
 (function(){
   var wrap=document.querySelector('.hero-slides');
+  var hero=document.querySelector('.hero');
   if(!wrap) return;
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function heroIsLive(){ return !!(hero&&hero.classList.contains('is-live')); }
   var extra=[
     {n:2,pos:'center 35%',m:'45% center'},
     {n:3,pos:'center 40%',m:'50% center'},
@@ -946,7 +984,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
     if(img&&!(img.complete&&img.naturalWidth)) return;
     show(i);
   }
-  function start(){ if(!timer&&slides.length>1) timer=setInterval(next,6000); }
+  function start(){ if(!timer&&slides.length>1&&!heroIsLive()&&!document.hidden) timer=setInterval(next,6000); }
   function stop(){ clearInterval(timer); timer=null; }
   function build(){
     extra.forEach(function(s){
@@ -959,38 +997,72 @@ document.getElementById('year').textContent = new Date().getFullYear();
   }
   if(reduce) return;
   document.addEventListener('visibilitychange',function(){ if(document.hidden) stop(); else start(); });
+  document.addEventListener('hero-live-change',function(e){
+    if(e.detail&&e.detail.live) stop();
+    else start();
+  });
   if(document.readyState==='complete') setTimeout(build,800);
   else window.addEventListener('load',function(){ setTimeout(build,800); });
 })();
 
 /* ---- Live indicator ----
    Polls our own backend (which checks YouTube server-side) to see if the
-   channel is currently live. While live: shows the red bar at the top, a
-   pulsing "Live now" badge in the hero, and a "Join the live service"
-   button linking to the stream on YouTube. As soon as a poll reports the
-   stream has ended, everything reverts to the default hero automatically —
-   no reload needed. */
+   channel is currently live. While live: shows the red bar at the top and
+   swaps the hero for the livestream player. As soon as a poll reports the
+   stream has ended, the player is removed and the standard photo hero
+   comes back automatically — no reload needed. */
 (function(){
   var bar=document.getElementById('live-bar');
-  var tag=document.getElementById('hero-live-tag');
+  var hero=document.querySelector('.hero');
+  var stage=document.getElementById('hero-live');
+  var frame=document.getElementById('hero-live-frame');
   var btn=document.getElementById('hero-live-btn');
-  if(!bar||!tag||!btn) return;
+  if(!bar||!hero||!stage||!frame||!btn) return;
 
   var isLive=false;
+  var liveVideoId=null;
+
+  function playerTitle(lang){
+    var en=(lang||document.documentElement.getAttribute('data-active-lang'))==='en';
+    return en ? 'Casa Del Reino live stream' : 'Transmisión en vivo de Casa Del Reino';
+  }
+  window.__retitleLivePlayer=function(lang){
+    var iframe=frame.querySelector('iframe');
+    if(iframe) iframe.title=playerTitle(lang);
+  };
+
+  function mountPlayer(videoId){
+    if(liveVideoId===videoId && frame.querySelector('iframe')) return;
+    liveVideoId=videoId;
+    var iframe=document.createElement('iframe');
+    iframe.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(videoId)+'?autoplay=1&mute=1&rel=0&playsinline=1';
+    iframe.title=playerTitle();
+    iframe.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
+    iframe.allowFullscreen=true;
+    iframe.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
+    frame.innerHTML='';
+    frame.appendChild(iframe);
+  }
 
   function goLive(videoId){
+    var wasLive=isLive;
     isLive=true;
     bar.classList.add('is-visible');
-    tag.hidden=false;
-    btn.hidden=false;
-    btn.href='https://www.youtube.com/watch?v='+videoId;
+    hero.classList.add('is-live');
+    stage.hidden=false;
+    btn.href='https://www.youtube.com/watch?v='+encodeURIComponent(videoId);
+    mountPlayer(videoId);
+    if(!wasLive) document.dispatchEvent(new CustomEvent('hero-live-change',{detail:{live:true}}));
   }
 
   function goOffline(){
     isLive=false;
+    liveVideoId=null;
     bar.classList.remove('is-visible');
-    tag.hidden=true;
-    btn.hidden=true;
+    hero.classList.remove('is-live');
+    stage.hidden=true;
+    frame.innerHTML='';
+    document.dispatchEvent(new CustomEvent('hero-live-change',{detail:{live:false}}));
   }
 
   function poll(){
@@ -999,7 +1071,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
     fetch('/api/livestream',{signal:ctrl.signal})
       .then(function(r){clearTimeout(to); if(!r.ok) throw 0; return r.json();})
       .then(function(d){
-        if(d&&d.live&&d.videoId){ if(!isLive) goLive(d.videoId); }
+        if(d&&d.live&&d.videoId){ goLive(d.videoId); }
         else if(isLive){ goOffline(); }
       })
       .catch(function(){clearTimeout(to);});

@@ -65,6 +65,16 @@ test('about page footer uses one Sunday service at 11:00 AM', () => {
   }
 });
 
+test('homepage swaps the photo hero for the livestream while the channel is live', () => {
+  const html = read('index.html');
+  assert.match(html, /id="hero-live"/);
+  assert.match(html, /id="hero-live-frame"/);
+  assert.match(html, /hero\.classList\.add\('is-live'\)/);
+  assert.match(html, /hero\.classList\.remove\('is-live'\)/);
+  assert.match(html, /youtube-nocookie\.com\/embed\//);
+  assert.match(html, /hero-live-change/);
+});
+
 test('events, livestream, and sermons do not encode a second Sunday service', () => {
   const sources = ['index.html', 'about.html', 'api/livestream.js', 'api/sermons.js', 'vercel.json', 'README.md'];
   for (const rel of sources) {
