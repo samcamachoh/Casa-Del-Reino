@@ -143,7 +143,8 @@ html[data-active-lang="en"] [data-lang-es]{display:none !important}
 .hero-live{position:relative;z-index:2;width:100%}
 .hero-live-inner{display:grid;justify-items:center;text-align:center;gap:18px;width:100%}
 .hero-live h1{font-size:clamp(24px,3.4vw,36px);line-height:1.2}
-.hero-live-frame{width:min(100%,calc((100svh - 260px) * 16 / 9));aspect-ratio:16/9;background:#000;border-radius:16px;overflow:hidden;box-shadow:0 24px 60px -24px rgba(0,0,0,.8);animation:heroIn .8s var(--ease) .12s both}
+.hero-live-slot{width:100%;display:grid;place-items:center}
+.hero-live-frame{width:min(100%,calc((100svh - 280px) * 16 / 9));aspect-ratio:16/9;background:#000;border-radius:16px;overflow:hidden;box-shadow:0 24px 60px -24px rgba(0,0,0,.8);animation:heroIn .8s var(--ease) .12s both}
 .hero-live-frame iframe{display:block;width:100%;height:100%;border:0;background:#000}
 .hero-live .btn-row{justify-content:center}
 .live-tag{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--white);background:var(--live);padding:6px 14px;border-radius:999px}
@@ -299,8 +300,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
   .hero h1{max-width:760px;font-size:clamp(44px,5.4vw,78px)}
   .hero .hero-sub{margin-left:0}
   .hero .btn-row{justify-content:flex-start}
-  .hero.is-live .hero-live-inner{justify-items:center;text-align:center}
+  .hero.is-live{height:calc(100svh - 114px);min-height:560px;padding:16px 0 18px}
+  .hero-live,.hero-live-inner{height:100%}
+  .hero-live-inner{justify-items:center;text-align:center;grid-template-rows:auto auto minmax(0,1fr) auto;gap:12px}
   .hero.is-live h1{max-width:none;font-size:clamp(24px,3.4vw,36px)}
+  .hero-live-slot{container-type:size;min-height:0;height:100%}
+  .hero-live-frame{width:min(100cqw,calc(100cqh * 16 / 9));max-width:100%}
   .hero.is-live .btn-row{justify-content:center}
 }
 
@@ -431,7 +436,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
         <span data-lang-es>En vivo ahora</span><span data-lang-en>Live now</span>
       </span>
       <h1><span data-lang-es>Transmisión en vivo</span><span data-lang-en>Live stream</span></h1>
-      <div class="hero-live-frame" id="hero-live-frame"></div>
+      <div class="hero-live-slot">
+        <div class="hero-live-frame" id="hero-live-frame"></div>
+      </div>
       <div class="btn-row">
         <a href="https://www.youtube.com/@casadelreinomaincampus" id="hero-live-btn" class="btn btn-live" target="_blank" rel="noopener">
           <span data-lang-es>Ver en YouTube</span><span data-lang-en>Watch on YouTube</span>
